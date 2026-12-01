@@ -43,7 +43,7 @@ SELECT DISTINCT g.group_number
 FROM public.groups AS g
 INNER JOIN public.schedule AS s
     ON s.group_number = g.group_number
-WHERE g.group_number LIKE '%ИС2-%'
+WHERE g.group_number LIKE '%2-%'
   AND s.lab_number = 106
   AND s.weekday = 'Среда'
 ORDER BY g.group_number;
@@ -62,12 +62,10 @@ SELECT
     s.discipline,
     s.weekday,
     s.lesson_number,
-    g.max_people,
-    g.faculty_code,
-    g.curator
 INTO public.variant15_table
 FROM public.schedule AS s
-INNER JOIN public.groups AS g ON g.group_number = s.group_number
+JOIN public.groups AS g
+    ON g.group_number = s.group_number
 WHERE s.weekday = 'Понедельник'
   AND s.lesson_number = 2;
 
@@ -83,20 +81,17 @@ SELECT * FROM public.variant15_table ORDER BY lab_number, group_number;
 
 INSERT INTO public.variant15_table
     (group_number, lab_number, discipline, weekday,
-     lesson_number, max_people, faculty_code, curator)
+     lesson_number)
 SELECT
     s.group_number,
     s.lab_number,
     s.discipline,
     s.weekday,
     s.lesson_number,
-    g.max_people,
-    g.faculty_code,
-    g.curator
 FROM public.schedule AS s
-INNER JOIN public.groups AS g
+JOIN public.groups AS g
     ON g.group_number = s.group_number
-WHERE g.group_number LIKE '%ИС1-%';
+WHERE g.group_number LIKE '%1-%';
 
 SELECT *
 FROM public.variant15_table
